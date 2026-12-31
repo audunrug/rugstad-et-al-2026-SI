@@ -2,8 +2,10 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18391448.svg)](https://doi.org/10.5281/zenodo.18391448)
 
 
-This repository contains Supporting information, data and code to the manuscript "One One Toolbox, Many Tools: A Practicioner's Guide to Latent Variable Modeling for Common Ecological Questions" (Rugstad et al. 2026),
+This repository contains Supporting information, data and code to the manuscript "One One Toolbox, Many Tools: A Practicioner's Guide to Latent Variable Modeling for Common Ecological Questions" (Rugstad et al. 2026). 
 
+- Published version: https://doi.org/10.1111/jvs.70210
+- Latest open-access preprint: https://doi.org/10.32942/X2KM2V
 
 ## Structure
 The repository is organised as follows:
