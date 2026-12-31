@@ -53,7 +53,8 @@ species_sub <- species_sub[rowSums(species_sub>0)>1,]
 ## fitting final models for visualization (see S2 for full model selection) ####
 # unconstrained ordination ###
 we_1_uc_mod <- gllvm( 
-  y = species_f,
+  y = species_f, 
+  method = "EVA",
   family = "tweedie", # response distribution family
   row.eff = "random", # to account for overall abundance in a plot
   num.lv = 3, # number of unconstrained LVs
@@ -65,16 +66,29 @@ we_1_uc_mod <- gllvm(
 
 # concurrent ordination ###
 we_1_cc_mod <- gllvm(
-  y = species_sub,
+  y = species_sub |> select(M.lae,L.luc,everything()), #done to better convergence
   X = env_sub,
   family = "tweedie",
   row.eff = "random",
-  method = "LA", # Laplace approx. for better convergence
+  method = "EVA", # Laplace approx. for better convergence
   lv.formula = ~ soil.organic.C + soil.N + # predictors for the ordination
-    soil.C.N + soil.moisture, 
+    soil.C.N + soil.moisture,
+  #randomB="LV",
   num.lv.c = 2, # number of concurrent LVs
-  trace = F,
-  seed = 123,
-  n.init = 5,
+  trace = T,
+  seed = 4542316,
+  n.init = 15,
   Power = NULL
 )
+
+coefplot.gllvm(we_1_cc_mod, which.Xcoef = 4)
+we_1_cc_mod$params$LvXcoef
+anova(we_1_cc_mod,we_4_cc_mod)
+varPartitioning(we_1_cc_mod)
+plot(c(we_1_cc_mod$TMBfn$gr()))
+ordiplot(we_1_cc_mod,biplot=T,symbols=T,rotate=T,predict.region = "species")
+#randomCoefplot.gllvm(we_1_cc_mod,which.Xcoef = 4)
+vegan::adonis2(species_sub ~soil.organic.C + soil.N  + # predictors for the ordination
+                 soil.C.N + soil.moisture,data=env_sub,by="terms")
+
+

@@ -2,7 +2,7 @@ library(RColorBrewer)
 library(tidyverse)
 library(ggdist)
 library(patchwork)
-library(ggpubr)
+library(cowplot)
 library(ggthemes)
 library(gllvm)
 
@@ -64,6 +64,7 @@ colrs <- c(ifelse(coefs[,4]<0.05, "red", "lightsalmon"),
 x_pos <- c(coef_scaled, load_scaled_ex) # x pos of arrows
 
 ## make ggplot
+cols <- RColorBrewer::brewer.pal(n=4,name="Set1")[c(3,1,2,4)]
 a <- ggplot() + 
   geom_point(aes(x=scaled_cw_sites[,1], y=0, color=env$method), 
              position = position_jitter(w = 0, h = 0.1)) +
@@ -71,21 +72,22 @@ a <- ggplot() +
                alpha = 0.6,
                color=colrs, 
                arrow = arrow(type="open", length=unit(0.10, "inches"))) +
-  geom_text(aes(x=(x_pos + ((x_pos/abs(x_pos)))*0.20), y=y_pos, 
-                label=arrow_names), size=2.5, alpha=1, color=colrs) +
+  geom_text(aes(x=(x_pos + ((x_pos/abs(x_pos)))*1), y=y_pos, 
+                label=arrow_names), size=3.5, alpha=1, color=colrs) +
+  xlim(-8,3.5) +
   theme_classic() +
   theme(axis.line.y = element_blank(), 
         axis.ticks.y = element_blank(),
         axis.text.y = element_blank(),
         axis.line.x = element_line(),
-        legend.position = "bottom") +
+        legend.position = c(0.1,.85),
+        legend.background = element_rect(linetype = 1,color="black",linewidth = 0.4)) +
   labs(y="", x="Latent variable", color="Method", title="a") +
-  #xlim(-7,1.8) +
-  scale_color_brewer(labels = c("Natural", "Planted-natural", 
-                                "Reference","Seeded"), 
-                     type="qual", palette = "Set1") +
+  scale_color_manual(values=cols, 
+                     labels = c("Reference", "Natural", 
+                                "Planted-natural", "Seeded")) +
   ylim(-.45,.45)
-
+a
 
 ## Plot 2 ####
 # variance partitioning
@@ -109,8 +111,13 @@ b <- ggplotify::as.ggplot(~plot(vp_we_2_cn_mod,
                                 args.legend = list(cex=0.9,
                                                    bg="white",
                                                    x=60,
-                                                   y=0.5),
-                                main="b",
+                                                   y=0.5,
+                                                   legend=c("Plot (8.4%)",
+                                                            "Other predictors (6.6%)",
+                                                            "Treatment X time (0.5%)",
+                                                            "Site (25.3%)",
+                                                            "Treatment (59.1%)")),
+                                main=" ",
                                 cex.names=0.0001,
                                 col=hcl.colors(5, "Roma"), las=1))
 
@@ -160,11 +167,11 @@ c <- ggplot() +
         axis.ticks.y = element_blank(),
         axis.text.y = element_blank(),
         axis.line.x = element_line(),
-        legend.position = "bottom") +
+        legend.position = "none") +
   labs(y="", x="Latent variable", color="Method", title = "c") +
-  scale_color_brewer(labels = c("Natural", "Planted-natural", 
-                                "Reference","Seeded"), 
-                     type="qual", palette = "Set1") +
+  scale_color_manual(values=cols, 
+                     labels = c("Reference", "Natural", 
+                                "Planted-natural", "Seeded")) +
   ylim(-.2,.2)
 
 
@@ -195,7 +202,22 @@ d <- ggarrange(p1,p2, common.legend = T, legend = "bottom")
 d <- annotate_figure(d, top = text_grob("d", size = 14, hjust=18), 
                      fig.lab.pos = "top.left")
 
-full_figure <- ggarrange(a,b,c,d)
 
-# will need to be adjusted further in vector graphics program (I use Inkscape)
-ggsave("figures/figure_5.pdf", width=12, height=9, units = "in", device="pdf")
+layout <- "
+AB
+AB
+AB
+AB
+AD
+CD
+CD
+CD
+"
+
+full_figure <- a + b + c + d + plot_layout(design=layout)
+full_figure
+# label positions will need to be adjusted further in a 
+# vector graphics program (I use Inkscape)
+ggsave("figures/figure_5.svg", width=9, height=7, units = "in",
+       device="svg")
+

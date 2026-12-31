@@ -65,5 +65,4 @@ we_2_cn_mod <- gllvm(
   disp.formula = rep(1, ncol(Y)), # same dispersion param for all species
   n.init = 4, # number of starting iterations (fewer due to slow fitting)
   seed = 1, # seed
-  trace=T
-)
+  trace=T)
