@@ -4,8 +4,10 @@
 
 This repository contains Supporting information, data and code to the manuscript "One One Toolbox, Many Tools: A Practitioner's Guide to Model-Based Ordination for Common Ecological Questions" (Rugstad et al. 2026). 
 
-- Published version: https://doi.org/10.1111/jvs.70210
-- Latest open-access preprint: https://doi.org/10.32942/X2KM2V
+- Published version: [https://doi.org/10.1111/jvs.70210](https://doi.org/10.1111/jvs.70210)
+- Latest open-access preprint: [https://doi.org/10.32942/X2KM2V](https://doi.org/10.32942/X2KM2V)
+- [Web version of Supporting information 1](https://audunrug.github.io/rugstad-et-al-2026-SI/supplementary_1_web.html) 
+- [Web version of Supporting information 2](https://audunrug.github.io/rugstad-et-al-2026-SI/supplementary_2_web.html) 
 
 ## Structure
 The repository is organised as follows:
@@ -22,11 +24,11 @@ The repository is organised as follows:
    - `ex1_figures.R`: Code for generating `figures/figure_4.pdf`. Sources `example_1/ex1_models.R`
    - `ex1_models.R`: Code for fitting the GLLVM models used for the final analysis in Worked example 1.
    - `data/`: Raw data for Worked Example 1
-       - `Fernandez et al. 2021_JVS_Data.xlsx`: Raw data from Fernandes et al. (2021). Downloaded from: https://doi.org/10.6084/m9.figshare.17055563
+       - `Fernandez et al. 2021_JVS_Data.xlsx`: Raw data from [Fernandez et al. (2021)](https://doi.org/10.1111/jvs.13098). Downloaded from: [https://doi.org/10.6084/m9.figshare.17055563](https://doi.org/10.6084/m9.figshare.17055563)
 - `example_2/`: Material from Worked Example 2
    - `ex2_figures.R`: Code for generating initial version of figure 5 (`figures/figure_5.pdf`). Sources `example_2/ex2_model.R`
    - `ex2_model.R`: Code for fitting the GLLVM model used for the final analysis in Worked example 2.
-   - `data/`: Raw data for Worked Example 2 (Mehlhoop et al. 2022). Downloaded from: https://doi.org/10.17605/OSF.IO/6H2VJ
+   - `data/`: Raw data for Worked Example 2 ([Mehlhoop et al. 2022](https://doi.org/10.1111/avsc.12673)). Downloaded from: [https://doi.org/10.17605/OSF.IO/6H2VJ](https://doi.org/10.17605/OSF.IO/6H2VJ)
        - `environmental_variables.rda`: R data frame of environmental variables 
        - `species.rda`: R data frame of species observations
   
